@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Diabetes - Flask ML App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        h1, h2 { text-align: center; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        input[type="submit"] { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; }
+        .result { text-align: center; margin-top: 30px; padding: 15px; border: 2px solid #007bff; border-radius: 5px; font-size: 1.2em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sistem Prediksi Diabetes</h1>
+        <p style="text-align: center;">Masukkan data pasien di bawah ini untuk mendapatkan prediksi.</p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            
+            <label for="model">Pilih Model:</label>
+            <select id="model" name="model" required>
+                {% for model in model_names %}
+                <option value="{{ model }}">{{ model }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="pregnancies">Jumlah Kehamilan (Pregnancies):</label>
+            <input type="text" id="pregnancies" name="pregnancies" required value="1">
+
+            <label for="glucose">Glukosa (Glucose):</label>
+            <input type="text" id="glucose" name="glucose" required value="85">
+
+            <label for="blood_pressure">Tekanan Darah (BloodPressure):</label>
+            <input type="text" id="blood_pressure" name="blood_pressure" required value="66">
+            
+            <label for="skin_thickness">Ketebalan Kulit (SkinThickness):</label>
+            <input type="text" id="skin_thickness" name="skin_thickness" required value="29">
+            
+            <label for="insulin">Insulin:</label>
+            <input type="text" id="insulin" name="insulin" required value="0">
+            
+            <label for="bmi">Indeks Massa Tubuh (BMI):</label>
+            <input type="text" id="bmi" name="bmi" step="0.01" required value="26.6">
+            
+            <label for="diabetes_pedigree">Fungsi Silsilah Diabetes (DiabetesPedigreeFunction):</label>
+            <input type="text" id="diabetes_pedigree" name="diabetes_pedigree" step="0.001" required value="0.351">
+            
+            <label for="age">Usia (Age):</label>
+            <input type="text" id="age" name="age" required value="31">
+            
+            <input type="submit" value="Prediksi">
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Hasil Prediksi: {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
